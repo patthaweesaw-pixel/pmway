@@ -55,7 +55,7 @@ async function water() {
 const fmtWindow = rows => { const wet = rows.filter(x => x.p >= 50); if (!wet.length) return ''; const h = wet[0].h; return h < 12 ? ' ช่วงเช้า' : h < 16 ? ' ช่วงบ่าย' : ' ช่วงเย็น'; };
 const dot = v => v == null ? '⚪' : v > 75 ? '🔴' : v > 37.5 ? '🟠' : v > 25 ? '🟡' : '🟢';
 const sky = c => c >= 95 ? '⛈' : c >= 61 ? '🌧' : c >= 51 ? '🌦' : c >= 2 ? '⛅' : '☀️';
-const IMG = () => `${APP}icon-512.png`;
+const IMG = () => `${APP}icon-512.png?v=2`;
 
 async function main() {
   const now = bkkNow(), hour = now.getUTCHours();

@@ -1,5 +1,5 @@
-const V='pmway-v2',ART='pmway-art-1';
-const SHELL=['./','index.html','scene.js','manifest.webmanifest','icon-192.png','apple-touch-icon.png'];
+const V='pmway-v3',ART='pmway-art-1';
+const SHELL=['./','index.html','scene.js','manifest.webmanifest?v=2','icon-192.png?v=2','apple-touch-icon.png?v=2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('pmway-')&&k!==V&&k!==ART).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
